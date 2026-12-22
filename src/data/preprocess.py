@@ -25,10 +25,13 @@ from src.data.clean import (
     FEATURE_ORDINAL,
     clean_data,
 )
+from src.config import load_config
 from src.data.load import TARGET, load_raw_data
 
-RANDOM_STATE = 42
-TEST_SIZE = 0.2
+CONFIG = load_config()
+RANDOM_STATE = CONFIG["seed"]
+TEST_SIZE = CONFIG["data"]["test_size"]
+DROP_DUPLICATES = CONFIG["data"]["drop_duplicates"]
 
 
 def split_data(
@@ -73,7 +76,7 @@ def build_preprocessor() -> ColumnTransformer:
     )
 
 
-def load_and_split(drop_duplicates: bool = True):
+def load_and_split(drop_duplicates: bool = DROP_DUPLICATES):
     """Convenience function: load -> clean -> split in one call.
 
     Returns:

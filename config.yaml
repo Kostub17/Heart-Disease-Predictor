@@ -1,0 +1,25 @@
+# Project settings. Change values here instead of editing the code.
+# Command-line flags in train.py (e.g. --quick, --models) override these for a single run.
+
+# Random seed used everywhere (train/test split, CV folds, models) for reproducibility
+seed: 42
+
+data:
+  test_size: 0.2          # fraction of data held out as the final test set
+  drop_duplicates: true   # remove exact duplicate rows before splitting
+
+training:
+  models: [logistic, knn, random_forest, xgboost]  # which models train.py runs
+  scoring: average_precision  # metric tuning maximizes (average precision = PR-AUC)
+  cv_folds: 5             # stratified cross-validation folds on the training set
+  n_iter: 20              # random hyperparameter settings tried per model
+  n_jobs: -1              # CPU cores to use (-1 = all)
+
+# Settings used when train.py is run with --quick (fast check that everything works)
+quick:
+  sample_size: 20000      # rows of the training set to use
+  cv_folds: 3
+  n_iter: 3
+
+output:
+  results_dir: results    # where models, CV scores, and predictions are saved
