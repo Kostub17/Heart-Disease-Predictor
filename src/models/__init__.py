@@ -6,10 +6,11 @@ PARAM_DISTRIBUTIONS, then add it to MODEL_REGISTRY below.
 
 from types import ModuleType
 
-from src.models import logistic
+from src.models import knn, logistic
 
 MODEL_REGISTRY: dict[str, ModuleType] = {
     "logistic": logistic,
+    "knn": knn,
 }
 
 
