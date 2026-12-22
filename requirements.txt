@@ -1,0 +1,13 @@
+# Tested with Python 3.13. Install with: pip install -r requirements.txt
+
+# Data handling
+pandas==2.3.2
+numpy==2.3.2
+
+# Modeling
+scikit-learn==1.7.2
+xgboost==3.5.0
+joblib==1.5.2
+
+# Configuration
+pyyaml==6.0.3
