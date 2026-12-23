@@ -8,7 +8,7 @@ import yaml
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = PROJECT_ROOT / "config.yaml"
 
-REQUIRED_KEYS = ["seed", "data", "training", "quick", "output"]
+REQUIRED_KEYS = ["seed", "data", "training", "quick", "evaluation", "output"]
 
 
 @lru_cache(maxsize=None)
