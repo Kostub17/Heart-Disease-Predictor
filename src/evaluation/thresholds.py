@@ -32,7 +32,8 @@ def threshold_for_sensitivity(y_true, y_prob, target: float) -> float:
     if len(positive_scores) == 0:
         raise ValueError("No positive cases: sensitivity is undefined")
 
-    # Small tolerance so 0.8 * 10 = 8.000000000000002 rounds up to 8, not 9
+    # Small tolerance for floating-point error: 0.55 * 100 = 55.00000000000001 must
+    # round up to 55 cases, not 56
     k = math.ceil(target * len(positive_scores) - 1e-9)
     return float(positive_scores[k - 1])
 

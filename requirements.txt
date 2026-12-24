@@ -12,3 +12,6 @@ joblib==1.5.2
 
 # Configuration
 pyyaml==6.0.3
+
+# Testing (run with: python -m pytest)
+pytest==9.0.2
