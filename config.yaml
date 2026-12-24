@@ -15,11 +15,13 @@ training:
   n_iter: 20              # random hyperparameter settings tried per model
   n_jobs: -1              # CPU cores to use (-1 = all)
 
-# Settings used when train.py is run with --quick (fast check that everything works)
+# Settings used when train.py / evaluate.py are run with --quick (fast check that
+# everything works)
 quick:
   sample_size: 20000      # rows of the training set to use
   cv_folds: 3
   n_iter: 3
+  n_bootstrap: 200        # bootstrap resamples in evaluate.py
 
 # Settings for src/evaluate.py. Choices (cutoff, calibration) are made on out-of-fold
 # training predictions only; the test set is only scored.
