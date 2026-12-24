@@ -34,5 +34,11 @@ evaluation:
   confidence_level: 0.95    # width of confidence intervals
   subgroup_columns: [Sex, Race, AgeCategory]  # groups for fairness evaluation
 
+# Settings for src/visualize.py (charts saved as PNG files)
+visualization:
+  figures_dir: figures      # committed to git so the README can show the charts
+  dpi: 200                  # image resolution (dots per inch)
+  shap_sample_size: 5000    # test-set people used for SHAP explanations
+
 output:
   results_dir: results    # where models, CV scores, and predictions are saved

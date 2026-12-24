@@ -10,6 +10,9 @@ scipy==1.16.3
 xgboost==3.5.0
 joblib==1.5.2
 
+# Plotting
+matplotlib==3.11.1
+
 # Configuration
 pyyaml==6.0.3
 
