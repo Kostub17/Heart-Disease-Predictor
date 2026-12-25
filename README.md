@@ -1,5 +1,7 @@
 # Heart Disease Predictor
 
+[![tests](https://github.com/Kostub17/Heart-Disease-Predictor/actions/workflows/tests.yml/badge.svg)](https://github.com/Kostub17/Heart-Disease-Predictor/actions/workflows/tests.yml)
+
 Predicting self-reported heart disease from 17 health survey answers (CDC BRFSS 2020, 301,717 people), with a leakage-free pipeline, calibrated risks, 95% confidence intervals on every result, a fairness audit, and model explanations.
 
 **Headline result.** XGBoost reaches a test PR-AUC of **0.350** (95% CI 0.338–0.363) against a no-skill baseline of 0.090, and a ROC-AUC of **0.837** (0.832–0.842). At a cutoff chosen on training data to catch 80% of cases, it catches **79.3%** of cases in the test set while flagging 32% of people. 22% of the people it flags have heart disease, about 2.5 times the 9% base rate.
