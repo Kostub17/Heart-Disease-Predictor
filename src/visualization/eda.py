@@ -66,17 +66,23 @@ NUMERIC_BINS = {
 }
 
 
-def rate_with_ci(y) -> tuple[float, float, float]:
-    """Heart disease rate with a 95% Wilson interval: (rate, lower, upper)."""
-    y = np.asarray(y)
-    n = len(y)
-    if n == 0:
-        raise ValueError("Cannot compute a rate for an empty group")
-    p = y.mean()
+def wilson_interval(successes, n):
+    """95% Wilson interval for `successes` out of `n` (numbers or arrays): (lower, upper)."""
+    successes, n = np.asarray(successes, dtype=float), np.asarray(n, dtype=float)
+    p = successes / n
     denom = 1 + Z**2 / n
     center = (p + Z**2 / (2 * n)) / denom
     half = Z * np.sqrt(p * (1 - p) / n + Z**2 / (4 * n**2)) / denom
-    return float(p), float(center - half), float(center + half)
+    return center - half, center + half
+
+
+def rate_with_ci(y) -> tuple[float, float, float]:
+    """Heart disease rate with a 95% Wilson interval: (rate, lower, upper)."""
+    y = np.asarray(y)
+    if len(y) == 0:
+        raise ValueError("Cannot compute a rate for an empty group")
+    lower, upper = wilson_interval(y.sum(), len(y))
+    return float(y.mean()), float(lower), float(upper)
 
 
 def rates_by(y, groups, order) -> pd.DataFrame:

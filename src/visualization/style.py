@@ -35,6 +35,7 @@ GRID = "#e7e7e7"           # gridlines
 AXIS = "#c2c2c2"           # axis lines and ticks
 REFERENCE = "#9c9c9c"      # baseline / "perfect" / overall reference LINES only;
                            # label them in INK_SECONDARY (this gray is too faint for text)
+CONTEXT = "#9c9c9c"        # a de-emphasized data series shown behind the one that matters
 
 # --- One fixed color per model (validated categorical palette, slots 1-4 in order) ---
 MODEL_COLORS = {
