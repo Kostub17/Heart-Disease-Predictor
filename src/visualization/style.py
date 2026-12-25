@@ -19,6 +19,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.lines import Line2D
 from matplotlib.transforms import ScaledTranslation
 
 from src.config import PROJECT_ROOT, load_config
@@ -116,6 +117,19 @@ def model_color(name: str) -> str:
 
 def model_label(name: str) -> str:
     return MODEL_LABELS.get(name, name)
+
+
+def dot(ax, x, y, color: str, filled: bool) -> None:
+    """Estimate marker for interval charts: filled = the interval excludes the reference
+    line (a real difference), hollow = consistent with it."""
+    ax.plot(x, y, "o", ms=7, zorder=3, mfc=color if filled else SURFACE,
+            mec=SURFACE if filled else color, mew=1.0 if filled else 1.5)
+
+
+def dot_handle(color: str, filled: bool, label: str) -> Line2D:
+    """Legend entry that matches dot()."""
+    return Line2D([], [], ls="", marker="o", ms=7, mfc=color if filled else SURFACE,
+                  mec=SURFACE if filled else color, mew=1.0 if filled else 1.5, label=label)
 
 
 def new_figure(nrows: int = 1, ncols: int = 1, width: float = 7.0, height: float = 4.5, **kwargs):

@@ -28,8 +28,9 @@ from src.visualization.style import (
     INK_SECONDARY,
     MODEL_COLORS,
     REFERENCE,
-    SURFACE,
     apply_style,
+    dot,
+    dot_handle,
     model_color,
     model_label,
     new_figure,
@@ -53,17 +54,6 @@ def load_fairness_inputs(results_dir: str | Path | None = None) -> dict:
         "best": json.loads((ev / "run_info.json").read_text())["best_model_by_cv"],
         "thresholds": json.loads((ev / "thresholds.json").read_text())["models"],
     }
-
-
-def _dot(ax, x, y, color: str, filled: bool) -> None:
-    """Filled dot with a thin white ring, or a hollow dot outlined in the color."""
-    ax.plot(x, y, "o", ms=7, zorder=3, mfc=color if filled else SURFACE,
-            mec=SURFACE if filled else color, mew=1.0 if filled else 1.5)
-
-
-def _dot_handle(color: str, filled: bool, label: str) -> Line2D:
-    return Line2D([], [], ls="", marker="o", ms=7, mfc=color if filled else SURFACE,
-                  mec=SURFACE if filled else color, mew=1.0 if filled else 1.5, label=label)
 
 
 def _group_layout(fairness: pd.DataFrame) -> tuple[pd.DataFrame, list]:
@@ -111,7 +101,7 @@ def _group_panel(ax, data: pd.DataFrame, rows: pd.DataFrame, color: str,
     merged = rows.merge(data, on=["attribute", "group"])
     for r in merged.itertuples():
         ax.plot([r.lower, r.upper], [r.y, r.y], color=color, lw=2, zorder=2)
-        _dot(ax, r.estimate, r.y, color, filled=r.upper < reference or r.lower > reference)
+        dot(ax, r.estimate, r.y, color, filled=r.upper < reference or r.lower > reference)
     ax.axvline(reference, color=REFERENCE, lw=1, zorder=1)
     ax.annotate(reference_label, (reference, 0), xycoords=("data", "axes fraction"),
                 xytext=(4, 3), textcoords="offset points", ha="left", va="bottom",
@@ -139,8 +129,8 @@ def plot_error_rates(inputs: dict):
         ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
     _set_group_ticks(axes[0], rows, headers)
     fig.legend(handles=[
-        _dot_handle(color, True, "Differs from everyone (interval excludes the gray line)"),
-        _dot_handle(color, False, "Consistent with everyone"),
+        dot_handle(color, True, "Differs from everyone (interval excludes the gray line)"),
+        dot_handle(color, False, "Consistent with everyone"),
         Line2D([], [], color=REFERENCE, lw=1, label="Value for everyone"),
     ], loc="outside lower center", ncols=3)
 
@@ -162,7 +152,7 @@ def _women_vs_men(ax, fairness: pd.DataFrame, models: list, metric: str, gap_fmt
         women, men = rows.loc["Female"], rows.loc["Male"]
         for r, dy, filled in [(women, -0.13, False), (men, 0.13, True)]:
             ax.plot([r.lower, r.upper], [i + dy, i + dy], color=color, lw=2, zorder=2)
-            _dot(ax, r.estimate, i + dy, color, filled)
+            dot(ax, r.estimate, i + dy, color, filled)
         ax.annotate(f"gap {gap_fmt(abs(men.estimate - women.estimate))}",
                     (max(women.upper, men.upper), i), xytext=(8, 0),
                     textcoords="offset points", va="center", fontsize=8.5, color=INK)
@@ -203,8 +193,8 @@ def plot_calibration_and_models(inputs: dict):
     ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
     _women_vs_men(ax, fairness, models, "sensitivity", lambda d: f"{d * 100:.0f} pts")
     ax.set_title("Sensitivity, women vs. men, every model")
-    ax.legend(handles=[_dot_handle(INK_SECONDARY, False, "Women"),
-                       _dot_handle(INK_SECONDARY, True, "Men")],
+    ax.legend(handles=[dot_handle(INK_SECONDARY, False, "Women"),
+                       dot_handle(INK_SECONDARY, True, "Men")],
               loc="lower left", ncols=2)
 
     ax = axd["roc_auc"]
