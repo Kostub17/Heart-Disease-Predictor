@@ -68,10 +68,14 @@ def _ece(metrics: pd.DataFrame, model: str, scores: str) -> float:
 
 
 def plot_reliability(inputs: dict):
-    table, metrics = inputs["table"], inputs["metrics"]
-    fig, axes = new_figure(2, 2, width=9.5, height=9.6, sharex=True, sharey=True)
+    table, metrics, models = inputs["table"], inputs["metrics"], inputs["models"]
+    # Two panels per row (one for a single model); 4 models -> 2x2
+    ncols = min(len(models), 2)
+    nrows = -(-len(models) // ncols)  # ceiling division
+    fig, axes = new_figure(nrows, ncols, width=9.5 if ncols == 2 else 5.2,
+                           height=0.6 + 4.5 * nrows, sharex=True, sharey=True, squeeze=False)
 
-    for ax, m in zip(axes.flat, inputs["models"]):
+    for ax, m in zip(axes.flat, models):
         ax.plot([0, 1], [0, 1], color=REFERENCE, lw=1, zorder=1)
         for scores, color, z in [("raw", BEFORE, 2), ("calibrated", AFTER, 3)]:
             t = table[(table["model"] == m) & (table["scores"] == scores)]
@@ -96,8 +100,12 @@ def plot_reliability(inputs: dict):
         ax.set_aspect("equal")
         ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
         ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
-    for ax in axes[-1, :]:
+    for ax in axes.flat[len(models):]:  # odd number of models: hide the empty panel
+        ax.set_visible(False)
+    for col in range(ncols):  # x labels on the lowest panel actually shown in each column
+        ax = axes.flat[max(i for i in range(len(models)) if i % ncols == col)]
         ax.set_xlabel("Predicted risk (average in bin)")
+        ax.tick_params(labelbottom=True)
     for ax in axes[:, 0]:
         ax.set_ylabel("Actually have heart disease")
 
@@ -107,7 +115,7 @@ def plot_reliability(inputs: dict):
         Line2D([], [], ls="", marker="o", ms=6, mfc=SURFACE, mec=INK_SECONDARY, mew=1.5,
                label=f"Band with < {MIN_BAND_PEOPLE} people"),
         Line2D([], [], color=REFERENCE, lw=1, label="Perfect calibration"),
-    ], loc="outside lower center", ncols=4)
+    ], loc="outside lower center", ncols=4 if ncols == 2 else 2)
     set_titles(fig, "Calibration turns inflated scores into accurate risks",
                "Test set, people grouped into 10 bands of predicted risk; each dot compares the "
                "average prediction with the\nactual rate (95% intervals). Raw scores of the "

@@ -73,7 +73,10 @@ def wilson_interval(successes, n):
     denom = 1 + Z**2 / n
     center = (p + Z**2 / (2 * n)) / denom
     half = Z * np.sqrt(p * (1 - p) / n + Z**2 / (4 * n**2)) / denom
-    return center - half, center + half
+    # The interval always contains p and lies in [0, 1]; enforcing that removes rounding
+    # noise (at p = 1 the upper end can come out as 0.9999999999999999, which would give
+    # an error bar of negative length)
+    return np.clip(np.minimum(center - half, p), 0, 1), np.clip(np.maximum(center + half, p), 0, 1)
 
 
 def rate_with_ci(y) -> tuple[float, float, float]:
